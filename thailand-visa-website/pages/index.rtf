@@ -1,0 +1,1092 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;\f1\fswiss\fcharset0 Helvetica;\f2\fnil\fcharset0 AppleColorEmoji;
+\f3\fnil\fcharset0 LucidaGrande;\f4\fnil\fcharset0 AppleSymbols;\f5\fnil\fcharset128 HiraginoSans-W3;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 import Head from 'next/head'\
+
+\f1 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 // ========================================\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 // COMPLETE THAILAND VISA WEBSITE PROJECT\
+// ========================================\
+// Follow the MacOS instructions below, then use these files\
+\
+// ========== FILE: package.json ==========\
+\{\
+  "name": "thailand-visa-website",\
+  "version": "1.0.0",\
+  "private": true,\
+  "scripts": \{\
+    "dev": "next dev",\
+    "build": "next build",\
+    "start": "next start",\
+    "lint": "next lint"\
+  \},\
+  "dependencies": \{\
+    "next": "14.0.3",\
+    "react": "18.2.0",\
+    "react-dom": "18.2.0"\
+  \},\
+  "devDependencies": \{\
+    "eslint": "8.54.0",\
+    "eslint-config-next": "14.0.3"\
+  \}\
+\}\
+\
+// ========== FILE: next.config.js ==========\
+/** @type \{import('next').NextConfig\} */\
+const nextConfig = \{\
+  reactStrictMode: true,\
+  swcMinify: true,\
+  output: 'export',\
+  trailingSlash: true,\
+  images: \{\
+    unoptimized: true\
+  \}\
+\}\
+\
+module.exports = nextConfig\
+\
+// ========== FILE: pages/_app.js ==========\
+export default function App(\{ Component, pageProps \}) \{\
+  return <Component \{...pageProps\} />\
+\}\
+\
+// ========== FILE: pages/index.js ==========\
+import Head from 'next/head'\
+import \{ useState, useEffect \} from 'react'\
+\
+export default function Home() \{\
+  const [isMenuOpen, setIsMenuOpen] = useState(false)\
+  const [isScrolled, setIsScrolled] = useState(false)\
+\
+  useEffect(() => \{\
+    const handleScroll = () => \{\
+      setIsScrolled(window.scrollY > 50)\
+    \}\
+    window.addEventListener('scroll', handleScroll)\
+    return () => window.removeEventListener('scroll', handleScroll)\
+  \}, [])\
+\
+  const visaTypes = [\
+    \{\
+      title: "DTV Visa",\
+      subtitle: "Digital Nomad",\
+      duration: "5 years",\
+      price: "10,000 THB",\
+      description: "Perfect for digital nomads and remote workers who want to live and work in Thailand long-term",\
+      features: ["Work remotely from Thailand", "Multiple entries allowed", "180 days per entry", "5-year validity period"],\
+      icon: "
+\f2 \uc0\u55357 \u56507 
+\f1 ",\
+      popular: true,\
+      gradient: "from-blue-500 to-cyan-400"\
+    \},\
+    \{\
+      title: "Tourist Visa",\
+      subtitle: "Tourism & Leisure",\
+      duration: "60 days",\
+      price: "1,000 THB",\
+      description: "Standard tourist visa for short-term visits, vacations, and exploring Thailand's attractions",\
+      features: ["Tourism activities only", "Single or multiple entry", "Extendable for 30 days", "Quick processing time"],\
+      icon: "
+\f2 \uc0\u55356 \u57302 \u65039 
+\f1 ",\
+      popular: false,\
+      gradient: "from-green-500 to-teal-400"\
+    \},\
+    \{\
+      title: "Non-B Visa",\
+      subtitle: "Business & Work",\
+      duration: "90 days - 1 year",\
+      price: "2,000 THB",\
+      description: "For business activities, employment, meetings, and investment opportunities in Thailand",\
+      features: ["Business meetings", "Work permit eligible", "Investment activities", "Renewable annually"],\
+      icon: "
+\f2 \uc0\u55357 \u56508 
+\f1 ",\
+      popular: false,\
+      gradient: "from-purple-500 to-pink-400"\
+    \},\
+    \{\
+      title: "SMART Visa",\
+      subtitle: "Skilled Professional",\
+      duration: "4 years",\
+      price: "5,000 THB",\
+      description: "For highly skilled professionals, investors, executives, and startup entrepreneurs",\
+      features: ["Fast-track processing", "Work permit included", "Family visa eligible", "Multiple re-entry"],\
+      icon: "
+\f2 \uc0\u55356 \u57263 
+\f1 ",\
+      popular: false,\
+      gradient: "from-orange-500 to-red-400"\
+    \},\
+    \{\
+      title: "LTR Visa",\
+      subtitle: "Long-Term Resident",\
+      duration: "10 years",\
+      price: "50,000 THB",\
+      description: "Premium long-term residency program for wealthy individuals, global citizens, and retirees",\
+      features: ["10-year validity", "Tax incentives", "Work flexibility", "VIP services"],\
+      icon: "
+\f2 \uc0\u55357 \u56401 
+\f1 ",\
+      popular: false,\
+      gradient: "from-yellow-500 to-orange-400"\
+    \},\
+    \{\
+      title: "Retirement Visa",\
+      subtitle: "Non-O (Retirement)",\
+      duration: "1 year",\
+      price: "2,000 THB",\
+      description: "For individuals aged 50+ who want to retire and enjoy their golden years in Thailand",\
+      features: ["Age 50+ required", "Annual renewal", "No work permitted", "Long-term residence"],\
+      icon: "
+\f2 \uc0\u55356 \u57313 
+\f1 ",\
+      popular: false,\
+      gradient: "from-indigo-500 to-purple-400"\
+    \}\
+  ]\
+\
+  const testimonials = [\
+    \{\
+      name: "Sarah Mitchell",\
+      role: "Digital Nomad",\
+      location: "Bangkok, Thailand",\
+      testimonial: "The DTV visa process was incredibly smooth! I got approved in just 2 weeks and now I can work remotely from Thailand for 5 years. The team guided me through every step.",\
+      rating: 5,\
+      image: "SM"\
+    \},\
+    \{\
+      name: "James Rodriguez",\
+      role: "Business Owner",\
+      location: "Chiang Mai, Thailand",\
+      testimonial: "Excellent service for my Non-B visa. The consultation was thorough and they handled all the paperwork professionally. Highly recommend for anyone doing business in Thailand.",\
+      rating: 5,\
+      image: "JR"\
+    \},\
+    \{\
+      name: "Emma Thompson",\
+      role: "Retiree",\
+      location: "Phuket, Thailand",\
+      testimonial: "Stress-free retirement visa experience! They made the complex process simple and kept me informed throughout. Now I'm enjoying my retirement in paradise.",\
+      rating: 5,\
+      image: "ET"\
+    \}\
+  ]\
+\
+  const processSteps = [\
+    \{\
+      number: "01",\
+      title: "Choose Your Visa",\
+      description: "Select the visa type that matches your needs. Our experts provide free consultation to help you make the right choice.",\
+      icon: "
+\f2 \uc0\u55356 \u57263 
+\f1 "\
+    \},\
+    \{\
+      number: "02", \
+      title: "Prepare Documents",\
+      description: "We'll provide you with a complete checklist and review all your documents to ensure everything is perfect.",\
+      icon: "
+\f2 \uc0\u55357 \u56523 
+\f1 "\
+    \},\
+    \{\
+      number: "03",\
+      title: "Submit & Track",\
+      description: "We handle the submission process and provide real-time updates. You'll receive your approved visa securely.",\
+      icon: "
+\f2 \uc0\u9989 
+\f1 "\
+    \}\
+  ]\
+\
+  const stats = [\
+    \{ number: "15,000+", label: "Visas Processed Successfully" \},\
+    \{ number: "98%", label: "Application Success Rate" \},\
+    \{ number: "24hrs", label: "Average Response Time" \},\
+    \{ number: "4.9/5", label: "Client Satisfaction Rating" \}\
+  ]\
+\
+  return (\
+    <>\
+      <Head>\
+        <title>Thailand Visa Services | DTV, Tourist, Business, SMART & LTR Visas</title>\
+        <meta name="description" content="Professional Thailand visa services for DTV digital nomad, tourist, business, SMART, LTR and retirement visas. Expert guidance with 98% success rate." />\
+        <meta name="viewport" content="width=device-width, initial-scale=1" />\
+        <meta name="keywords" content="Thailand visa, DTV visa, digital nomad visa, tourist visa Thailand, business visa, SMART visa, LTR visa, retirement visa" />\
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>
+\f2 \uc0\u55356 \u56825 \u55356 \u56813 
+\f1 </text></svg>" />\
+      </Head>\
+\
+      <style jsx global>\{`\
+        * \{\
+          margin: 0;\
+          padding: 0;\
+          box-sizing: border-box;\
+        \}\
+\
+        html \{\
+          scroll-behavior: smooth;\
+        \}\
+\
+        body \{\
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;\
+          line-height: 1.6;\
+          color: #1a202c;\
+          overflow-x: hidden;\
+        \}\
+\
+        .container \{\
+          max-width: 1200px;\
+          margin: 0 auto;\
+          padding: 0 1.5rem;\
+        \}\
+\
+        .section \{\
+          padding: 5rem 0;\
+        \}\
+\
+        .section-title \{\
+          font-size: 3rem;\
+          font-weight: 800;\
+          text-align: center;\
+          margin-bottom: 1rem;\
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+          -webkit-background-clip: text;\
+          -webkit-text-fill-color: transparent;\
+          background-clip: text;\
+        \}\
+\
+        .section-subtitle \{\
+          font-size: 1.25rem;\
+          text-align: center;\
+          color: #718096;\
+          max-width: 600px;\
+          margin: 0 auto 3rem;\
+          line-height: 1.6;\
+        \}\
+\
+        .btn \{\
+          display: inline-flex;\
+          align-items: center;\
+          justify-content: center;\
+          padding: 1rem 2rem;\
+          border-radius: 50px;\
+          font-weight: 600;\
+          text-decoration: none;\
+          transition: all 0.3s ease;\
+          border: none;\
+          cursor: pointer;\
+          font-size: 1rem;\
+          min-width: 150px;\
+        \}\
+\
+        .btn-primary \{\
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+          color: white;\
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);\
+        \}\
+\
+        .btn-primary:hover \{\
+          transform: translateY(-2px);\
+          box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);\
+        \}\
+\
+        .btn-secondary \{\
+          background: transparent;\
+          color: white;\
+          border: 2px solid white;\
+        \}\
+\
+        .btn-secondary:hover \{\
+          background: white;\
+          color: #667eea;\
+        \}\
+\
+        .btn-outline \{\
+          background: transparent;\
+          color: #667eea;\
+          border: 2px solid #667eea;\
+        \}\
+\
+        .btn-outline:hover \{\
+          background: #667eea;\
+          color: white;\
+        \}\
+\
+        /* Navigation Styles */\
+        .navbar \{\
+          position: fixed;\
+          top: 0;\
+          width: 100%;\
+          z-index: 1000;\
+          transition: all 0.3s ease;\
+          backdrop-filter: blur(10px);\
+        \}\
+\
+        .navbar.scrolled \{\
+          background: rgba(255, 255, 255, 0.95);\
+          box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);\
+        \}\
+\
+        .navbar.scrolled .nav-link \{\
+          color: #2d3748;\
+        \}\
+\
+        .navbar.scrolled .logo \{\
+          color: #667eea;\
+        \}\
+\
+        .nav-container \{\
+          display: flex;\
+          align-items: center;\
+          justify-content: space-between;\
+          padding: 1rem 1.5rem;\
+          max-width: 1200px;\
+          margin: 0 auto;\
+        \}\
+\
+        .logo \{\
+          font-size: 1.5rem;\
+          font-weight: 800;\
+          color: white;\
+          display: flex;\
+          align-items: center;\
+          gap: 0.5rem;\
+        \}\
+\
+        .nav-links \{\
+          display: flex;\
+          align-items: center;\
+          gap: 2rem;\
+          list-style: none;\
+        \}\
+\
+        .nav-link \{\
+          color: white;\
+          text-decoration: none;\
+          font-weight: 500;\
+          transition: color 0.3s ease;\
+        \}\
+\
+        .nav-link:hover \{\
+          color: #ffd700;\
+        \}\
+\
+        .mobile-menu-btn \{\
+          display: none;\
+          background: none;\
+          border: none;\
+          color: white;\
+          font-size: 1.5rem;\
+          cursor: pointer;\
+        \}\
+\
+        /* Hero Section */\
+        .hero \{\
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+          min-height: 100vh;\
+          display: flex;\
+          align-items: center;\
+          color: white;\
+          position: relative;\
+          overflow: hidden;\
+        \}\
+\
+        .hero::before \{\
+          content: '';\
+          position: absolute;\
+          top: -50%;\
+          right: -50%;\
+          width: 200%;\
+          height: 200%;\
+          background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;\
+          animation: float 20s linear infinite;\
+        \}\
+\
+        @keyframes float \{\
+          0% \{ transform: translate(0, 0) rotate(0deg); \}\
+          100% \{ transform: translate(-50px, -50px) rotate(360deg); \}\
+        \}\
+\
+        .hero-content \{\
+          position: relative;\
+          z-index: 10;\
+          text-align: center;\
+          animation: fadeInUp 1s ease-out;\
+        \}\
+\
+        @keyframes fadeInUp \{\
+          from \{\
+            opacity: 0;\
+            transform: translateY(30px);\
+          \}\
+          to \{\
+            opacity: 1;\
+            transform: translateY(0);\
+          \}\
+        \}\
+\
+        .hero h1 \{\
+          font-size: 4rem;\
+          font-weight: 900;\
+          margin-bottom: 1.5rem;\
+          line-height: 1.2;\
+        \}\
+\
+        .hero-highlight \{\
+          background: linear-gradient(45deg, #ffd700, #ffed4a);\
+          -webkit-background-clip: text;\
+          -webkit-text-fill-color: transparent;\
+          background-clip: text;\
+        \}\
+\
+        .hero p \{\
+          font-size: 1.25rem;\
+          margin-bottom: 2rem;\
+          opacity: 0.9;\
+          max-width: 600px;\
+          margin-left: auto;\
+          margin-right: auto;\
+        \}\
+\
+        .hero-buttons \{\
+          display: flex;\
+          gap: 1rem;\
+          justify-content: center;\
+          flex-wrap: wrap;\
+          margin-bottom: 4rem;\
+        \}\
+\
+        .stats-grid \{\
+          display: grid;\
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\
+          gap: 2rem;\
+          margin-top: 4rem;\
+        \}\
+\
+        .stat-item \{\
+          text-align: center;\
+          animation: fadeInUp 1s ease-out;\
+        \}\
+\
+        .stat-number \{\
+          font-size: 2.5rem;\
+          font-weight: 900;\
+          display: block;\
+          margin-bottom: 0.5rem;\
+        \}\
+\
+        .stat-label \{\
+          opacity: 0.8;\
+          font-size: 0.9rem;\
+        \}\
+\
+        /* Cards */\
+        .cards-grid \{\
+          display: grid;\
+          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));\
+          gap: 2rem;\
+          margin-top: 3rem;\
+        \}\
+\
+        .card \{\
+          background: white;\
+          border-radius: 20px;\
+          padding: 2rem;\
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);\
+          transition: all 0.3s ease;\
+          position: relative;\
+          overflow: hidden;\
+          border: 1px solid rgba(0, 0, 0, 0.05);\
+        \}\
+\
+        .card:hover \{\
+          transform: translateY(-5px);\
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);\
+        \}\
+\
+        .card.popular \{\
+          border: 2px solid #667eea;\
+          transform: scale(1.02);\
+        \}\
+\
+        .card.popular::before \{\
+          content: 'Most Popular';\
+          position: absolute;\
+          top: 0;\
+          right: 0;\
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+          color: white;\
+          padding: 0.5rem 1rem;\
+          font-size: 0.75rem;\
+          font-weight: 700;\
+          border-bottom-left-radius: 10px;\
+        \}\
+\
+        .visa-icon \{\
+          font-size: 2.5rem;\
+          margin-bottom: 1rem;\
+          display: block;\
+        \}\
+\
+        .visa-title \{\
+          font-size: 1.5rem;\
+          font-weight: 700;\
+          margin-bottom: 0.25rem;\
+          color: #2d3748;\
+        \}\
+\
+        .visa-subtitle \{\
+          color: #667eea;\
+          font-weight: 600;\
+          font-size: 0.9rem;\
+          margin-bottom: 0.5rem;\
+        \}\
+\
+        .visa-duration \{\
+          color: #718096;\
+          font-size: 0.9rem;\
+          margin-bottom: 1rem;\
+        \}\
+\
+        .visa-description \{\
+          color: #4a5568;\
+          margin-bottom: 1.5rem;\
+          line-height: 1.6;\
+        \}\
+\
+        .visa-features \{\
+          list-style: none;\
+          margin-bottom: 2rem;\
+        \}\
+\
+        .visa-features li \{\
+          padding: 0.25rem 0;\
+          display: flex;\
+          align-items: center;\
+          color: #4a5568;\
+          font-size: 0.9rem;\
+        \}\
+\
+        .visa-features li::before \{\
+          content: '
+\f3 \uc0\u10003 
+\f1 ';\
+          color: #48bb78;\
+          font-weight: bold;\
+          margin-right: 0.75rem;\
+          font-size: 1rem;\
+        \}\
+\
+        /* Process Steps */\
+        .process-grid \{\
+          display: grid;\
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\
+          gap: 3rem;\
+          margin-top: 3rem;\
+        \}\
+\
+        .process-step \{\
+          text-align: center;\
+          position: relative;\
+        \}\
+\
+        .step-icon \{\
+          width: 80px;\
+          height: 80px;\
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+          border-radius: 50%;\
+          display: flex;\
+          align-items: center;\
+          justify-content: center;\
+          margin: 0 auto 1.5rem;\
+          font-size: 2rem;\
+          position: relative;\
+        \}\
+\
+        .step-number \{\
+          position: absolute;\
+          top: -10px;\
+          right: -10px;\
+          background: white;\
+          color: #667eea;\
+          width: 30px;\
+          height: 30px;\
+          border-radius: 50%;\
+          display: flex;\
+          align-items: center;\
+          justify-content: center;\
+          font-weight: 700;\
+          font-size: 0.8rem;\
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);\
+        \}\
+\
+        .step-title \{\
+          font-size: 1.25rem;\
+          font-weight: 700;\
+          margin-bottom: 1rem;\
+          color: #2d3748;\
+        \}\
+\
+        .step-description \{\
+          color: #718096;\
+          line-height: 1.6;\
+        \}\
+\
+        /* Testimonials */\
+        .testimonial-card \{\
+          background: white;\
+          border-radius: 15px;\
+          padding: 2rem;\
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);\
+          text-align: center;\
+          position: relative;\
+        \}\
+\
+        .testimonial-rating \{\
+          color: #ffd700;\
+          font-size: 1.25rem;\
+          margin-bottom: 1rem;\
+        \}\
+\
+        .testimonial-text \{\
+          font-style: italic;\
+          color: #4a5568;\
+          margin-bottom: 1.5rem;\
+          line-height: 1.6;\
+        \}\
+\
+        .testimonial-author \{\
+          display: flex;\
+          align-items: center;\
+          justify-content: center;\
+          gap: 1rem;\
+        \}\
+\
+        .author-avatar \{\
+          width: 50px;\
+          height: 50px;\
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+          border-radius: 50%;\
+          display: flex;\
+          align-items: center;\
+          justify-content: center;\
+          color: white;\
+          font-weight: 700;\
+        \}\
+\
+        .author-info h4 \{\
+          font-weight: 600;\
+          color: #2d3748;\
+          margin-bottom: 0.25rem;\
+        \}\
+\
+        .author-info p \{\
+          color: #718096;\
+          font-size: 0.9rem;\
+        \}\
+\
+        /* CTA Section */\
+        .cta-section \{\
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\
+          color: white;\
+          text-align: center;\
+          position: relative;\
+          overflow: hidden;\
+        \}\
+\
+        .cta-section::before \{\
+          content: '';\
+          position: absolute;\
+          top: 0;\
+          left: 0;\
+          right: 0;\
+          bottom: 0;\
+          background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="0,0 100,0 80,100 0,100" fill="rgba(255,255,255,0.03)"/></svg>');\
+          background-size: 200px 200px;\
+        \}\
+\
+        .cta-content \{\
+          position: relative;\
+          z-index: 10;\
+        \}\
+\
+        .cta-title \{\
+          font-size: 2.5rem;\
+          font-weight: 800;\
+          margin-bottom: 1rem;\
+        \}\
+\
+        .cta-subtitle \{\
+          font-size: 1.25rem;\
+          opacity: 0.9;\
+          margin-bottom: 2rem;\
+          max-width: 500px;\
+          margin-left: auto;\
+          margin-right: auto;\
+        \}\
+\
+        .cta-buttons \{\
+          display: flex;\
+          gap: 1rem;\
+          justify-content: center;\
+          flex-wrap: wrap;\
+          margin-bottom: 3rem;\
+        \}\
+\
+        .contact-info \{\
+          display: grid;\
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\
+          gap: 2rem;\
+          opacity: 0.8;\
+        \}\
+\
+        .contact-item \{\
+          text-align: center;\
+        \}\
+\
+        .contact-icon \{\
+          font-size: 1.5rem;\
+          margin-bottom: 0.5rem;\
+          display: block;\
+        \}\
+\
+        /* Footer */\
+        .footer \{\
+          background: #2d3748;\
+          color: white;\
+          text-align: center;\
+          padding: 2rem 0;\
+        \}\
+\
+        /* Responsive Design */\
+        @media (max-width: 768px) \{\
+          .nav-links \{\
+            display: none;\
+          \}\
+\
+          .mobile-menu-btn \{\
+            display: block;\
+          \}\
+\
+          .hero h1 \{\
+            font-size: 2.5rem;\
+          \}\
+\
+          .section-title \{\
+            font-size: 2rem;\
+          \}\
+\
+          .cards-grid \{\
+            grid-template-columns: 1fr;\
+          \}\
+\
+          .card.popular \{\
+            transform: none;\
+          \}\
+\
+          .hero-buttons \{\
+            flex-direction: column;\
+            align-items: center;\
+          \}\
+\
+          .stats-grid \{\
+            grid-template-columns: repeat(2, 1fr);\
+          \}\
+\
+          .cta-buttons \{\
+            flex-direction: column;\
+            align-items: center;\
+          \}\
+        \}\
+\
+        @media (max-width: 480px) \{\
+          .container \{\
+            padding: 0 1rem;\
+          \}\
+\
+          .hero h1 \{\
+            font-size: 2rem;\
+          \}\
+\
+          .hero p \{\
+            font-size: 1rem;\
+          \}\
+\
+          .section \{\
+            padding: 3rem 0;\
+          \}\
+        \}\
+      `\}</style>\
+\
+      \{/* Navigation */\}\
+      <nav className=\{`navbar $\{isScrolled ? 'scrolled' : ''\}`\}>\
+        <div className="nav-container">\
+          <div className="logo">\
+            
+\f2 \uc0\u55356 \u56825 \u55356 \u56813 
+\f1  Thailand Visas\
+          </div>\
+          <ul className="nav-links">\
+            <li><a href="#visas" className="nav-link">Visa Types</a></li>\
+            <li><a href="#process" className="nav-link">Process</a></li>\
+            <li><a href="#testimonials" className="nav-link">Reviews</a></li>\
+            <li><a href="#contact" className="btn btn-primary">Get Started</a></li>\
+          </ul>\
+          <button \
+            className="mobile-menu-btn"\
+            onClick=\{() => setIsMenuOpen(!isMenuOpen)\}\
+          >\
+            
+\f4 \uc0\u9776 
+\f1 \
+          </button>\
+        </div>\
+      </nav>\
+\
+      \{/* Hero Section */\}\
+      <section className="hero">\
+        <div className="container">\
+          <div className="hero-content">\
+            <h1>\
+              Explore Thailand<br />\
+              <span className="hero-highlight">With Confidence</span>\
+            </h1>\
+            <p>\
+              Professional Thailand visa services for digital nomads, tourists, business travelers, \
+              and long-term residents. Fast processing with expert guidance and 98% success rate.\
+            </p>\
+            <div className="hero-buttons">\
+              <a href="#visas" className="btn btn-primary">Find Your Visa</a>\
+              <a href="#process" className="btn btn-secondary">How It Works</a>\
+            </div>\
+            \
+            <div className="stats-grid">\
+              \{stats.map((stat, index) => (\
+                <div key=\{index\} className="stat-item">\
+                  <span className="stat-number">\{stat.number\}</span>\
+                  <span className="stat-label">\{stat.label\}</span>\
+                </div>\
+              ))\}\
+            </div>\
+          </div>\
+        </div>\
+      </section>\
+\
+      \{/* Visa Types Section */\}\
+      <section id="visas" className="section" style=\{\{background: '#f8fafc'\}\}>\
+        <div className="container">\
+          <h2 className="section-title">Our Visa Services</h2>\
+          <p className="section-subtitle">\
+            Choose from our comprehensive range of Thailand visa services, \
+            each tailored to meet your specific needs and travel purposes.\
+          </p>\
+          \
+          <div className="cards-grid">\
+            \{visaTypes.map((visa, index) => (\
+              <div key=\{index\} className=\{`card $\{visa.popular ? 'popular' : ''\}`\}>\
+                <span className="visa-icon">\{visa.icon\}</span>\
+                <h3 className="visa-title">\{visa.title\}</h3>\
+                <div className="visa-subtitle">\{visa.subtitle\}</div>\
+                <div className="visa-duration">\{visa.duration\} \'95 From \{visa.price\}</div>\
+                <p className="visa-description">\{visa.description\}</p>\
+                <ul className="visa-features">\
+                  \{visa.features.map((feature, idx) => (\
+                    <li key=\{idx\}>\{feature\}</li>\
+                  ))\}\
+                </ul>\
+                <a href="#contact" className="btn btn-outline" style=\{\{width: '100%'\}\}>\
+                  Learn More\
+                </a>\
+              </div>\
+            ))\}\
+          </div>\
+        </div>\
+      </section>\
+\
+      \{/* Process Section */\}\
+      <section id="process" className="section">\
+        <div className="container">\
+          <h2 className="section-title">Simple 3-Step Process</h2>\
+          <p className="section-subtitle">\
+            Our streamlined process makes getting your Thailand visa quick, \
+            easy, and stress-free from start to finish.\
+          </p>\
+          \
+          <div className="process-grid">\
+            \{processSteps.map((step, index) => (\
+              <div key=\{index\} className="process-step">\
+                <div className="step-icon">\
+                  \{step.icon\}\
+                  <div className="step-number">\{step.number\}</div>\
+                </div>\
+                <h3 className="step-title">\{step.title\}</h3>\
+                <p className="step-description">\{step.description\}</p>\
+              </div>\
+            ))\}\
+          </div>\
+        </div>\
+      </section>\
+\
+      \{/* Testimonials Section */\}\
+      <section id="testimonials" className="section" style=\{\{background: '#f8fafc'\}\}>\
+        <div className="container">\
+          <h2 className="section-title">What Our Clients Say</h2>\
+          <p className="section-subtitle">\
+            Join thousands of satisfied clients who have successfully obtained \
+            their Thailand visas through our expert services.\
+          </p>\
+          \
+          <div className="cards-grid">\
+            \{testimonials.map((testimonial, index) => (\
+              <div key=\{index\} className="testimonial-card">\
+                <div className="testimonial-rating">
+\f5 \'81\'9a\'81\'9a\'81\'9a\'81\'9a\'81\'9a
+\f1 </div>\
+                <p className="testimonial-text">"\{testimonial.testimonial\}"</p>\
+                <div className="testimonial-author">\
+                  <div className="author-avatar">\{testimonial.image\}</div>\
+                  <div className="author-info">\
+                    <h4>\{testimonial.name\}</h4>\
+                    <p>\{testimonial.role\} \'95 \{testimonial.location\}</p>\
+                  </div>\
+                </div>\
+              </div>\
+            ))\}\
+          </div>\
+        </div>\
+      </section>\
+\
+      \{/* CTA Section */\}\
+      <section id="contact" className="cta-section section">\
+        <div className="container">\
+          <div className="cta-content">\
+            <h2 className="cta-title">Ready to Start Your Thailand Journey?</h2>\
+            <p className="cta-subtitle">\
+              Don't let visa complications hold you back. Get expert assistance today \
+              and make your Thailand dreams a reality.\
+            </p>\
+            \
+            <div className="cta-buttons">\
+              <a href="mailto:info@thailandvisas.com" className="btn btn-primary">\
+                Start Your Application\
+              </a>\
+              <a href="tel:+66212345678" className="btn btn-secondary">\
+                Free Consultation\
+              </a>\
+            </div>\
+            \
+            <div className="contact-info">\
+              <div className="contact-item">\
+                <span className="contact-icon">
+\f2 \uc0\u55357 \u56551 
+\f1 </span>\
+                <div>info@thailandvisas.com</div>\
+              </div>\
+              <div className="contact-item">\
+                <span className="contact-icon">
+\f2 \uc0\u55357 \u56542 
+\f1 </span>\
+                <div>+66 (0) 2-123-4567</div>\
+              </div>\
+              <div className="contact-item">\
+                <span className="contact-icon">
+\f2 \uc0\u55357 \u56658 
+\f1 </span>\
+                <div>Mon-Fri: 9AM-6PM (ICT)</div>\
+              </div>\
+              <div className="contact-item">\
+                <span className="contact-icon">
+\f2 \uc0\u55357 \u56525 
+\f1 </span>\
+                <div>Bangkok, Thailand</div>\
+              </div>\
+            </div>\
+          </div>\
+        </div>\
+      </section>\
+\
+      \{/* Footer */\}\
+      <footer className="footer">\
+        <div className="container">\
+          <p>&copy; 2024 Thailand Visas. All rights reserved. | Privacy Policy | Terms of Service</p>\
+        </div>\
+      </footer>\
+    </>\
+  )\
+\}\
+\
+// ========== FILE: README.md ==========\
+# Thailand Visa Website\
+\
+A modern, responsive website for Thailand visa services built with Next.js.\
+\
+## Features\
+- 
+\f2 \uc0\u55356 \u56825 \u55356 \u56813 
+\f1  6 visa types (DTV, Tourist, Business, SMART, LTR, Retirement)\
+- 
+\f2 \uc0\u55357 \u56561 
+\f1  Fully responsive design\
+- 
+\f2 \uc0\u9889 
+\f1  Fast loading and SEO optimized\
+- 
+\f2 \uc0\u55356 \u57256 
+\f1  Modern, minimal design\
+- 
+\f2 \uc0\u55357 \u56492 
+\f1  Client testimonials\
+- 
+\f2 \uc0\u55357 \u56523 
+\f1  Simple 3-step process\
+\
+## Quick Start\
+1. Upload files to GitHub\
+2. Connect to Vercel\
+3. Deploy automatically\
+\
+## Contact\
+- Email: info@thailandvisas.com\
+- Phone: +66 (0) 2-123-4567\
+\
+Built with Next.js and deployed on Vercel.\
+\
+// ========== FILE: .gitignore ==========\
+# Dependencies\
+node_modules/\
+npm-debug.log*\
+\
+# Next.js\
+.next/\
+out/\
+\
+# Environment variables\
+.env.local\
+.env.development.local\
+.env.test.local\
+.env.production.local\
+\
+# Vercel\
+.vercel\
+\
+# IDE\
+.vscode/\
+.idea/\
+\
+# MacOS\
+.DS_Store\
+\
+# Logs\
+*.log}
